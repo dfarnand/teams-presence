@@ -1,7 +1,12 @@
 {
   "addons": {
     "teams-presence-idle@local": {
-      "updates": []
+      "updates": [
+        {
+          "version": "2.3",
+          "update_link": "https://github.com/dfarnand/teams-presence/releases/download/v2.3/teams-presence-2.3.xpi"
+        }
+      ]
     }
   }
 }
