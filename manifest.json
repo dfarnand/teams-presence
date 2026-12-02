@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Teams Presence from System Status",
-  "version": "2.2",
+  "version": "2.3",
   "description": "A tool to keep you available based on system idle status",
   "permissions": [
     "idle",
@@ -26,7 +26,13 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "teams-presence-idle@local",
-      "strict_min_version": "128.0"
+      "strict_min_version": "128.0",
+      "update_url": "https://raw.githubusercontent.com/dfarnand/teams-presence/main/updates.json",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }
