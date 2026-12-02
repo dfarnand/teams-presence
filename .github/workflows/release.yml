@@ -1,9 +1,12 @@
 name: Sign and release
 
 # Push a tag like v2.3 (matching "version" in manifest.json) to run this.
+# To re-run for an existing tag: Actions -> Sign and release -> Run workflow,
+# and pick the tag (not a branch) under "Use workflow from".
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write # create releases and push the updates.json change
@@ -27,6 +30,10 @@ jobs:
       - name: Read and check version
         id: meta
         run: |
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then
+            echo "::error::Run this from a tag (e.g. v2.3), not the branch $GITHUB_REF_NAME"
+            exit 1
+          fi
           version=$(jq -r .version manifest.json)
           id=$(jq -r .browser_specific_settings.gecko.id manifest.json)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
