@@ -5,6 +5,10 @@
         {
           "version": "2.3",
           "update_link": "https://github.com/dfarnand/teams-presence/releases/download/v2.3/teams-presence-2.3.xpi"
+        },
+        {
+          "version": "2.4",
+          "update_link": "https://github.com/dfarnand/teams-presence/releases/download/v2.4/teams-presence-2.4.xpi"
         }
       ]
     }
